@@ -11,9 +11,9 @@ export default defineNuxtPlugin((nuxtApp) => {
     return
   }
 
-  // Initialize Lenis
+  // Initialize Lenis with smooth but immediate feel
   lenisInstance = new Lenis({
-    duration: 1.2,
+    duration: 1.0,
     easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     smoothWheel: true,
     wheelMultiplier: 1,
@@ -36,9 +36,12 @@ export default defineNuxtPlugin((nuxtApp) => {
   })
 
   // Cleanup on app unmount
-  nuxtApp.hook('app:mounted', () => {
-    // Cleanup handled by beforeunload
+  nuxtApp.hook('app:beforeUnmount', () => {
+    cleanupLenis()
   })
+
+  // Cleanup on window unload
+  window.addEventListener('beforeunload', cleanupLenis)
 
   // Provide lenis instance
   return {
@@ -47,11 +50,6 @@ export default defineNuxtPlugin((nuxtApp) => {
     },
   }
 })
-
-// Cleanup on page unload
-if (typeof window !== 'undefined') {
-  window.addEventListener('beforeunload', cleanupLenis)
-}
 
 function cleanupLenis() {
   if (rafId !== null) {

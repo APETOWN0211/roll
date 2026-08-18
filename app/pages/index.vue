@@ -3,24 +3,23 @@
     <AppHeader />
 
     <main class="main">
-      <!-- Hero Section - Dice Visual -->
-      <section class="hero-dice" aria-label="메인 비주얼">
-        <div class="hero-dice-inner">
-          <div class="dice-image-wrapper">
-            <img
-              src="/hero-dice.png"
-              alt="ROLL ON! 메인 비주얼 - 주사위"
-              class="dice-image"
-            />
-          </div>
-        </div>
-      </section>
-
+      <h1>준비중</h1>
+      <!-- Hero Section -->
+      <section class="hero-dice" aria-label="메인 비주얼" />
       <!-- About Section -->
       <section id="about" class="about-section" aria-label="전시 소개">
         <div class="about-inner">
           <div class="about-grid">
-            <!-- Left Column - Text Content -->
+            <!-- Poster (reordered via CSS for mobile) -->
+            <div class="about-poster">
+              <img
+                src="/poster.png"
+                alt="졸업전시 포스터"
+                class="poster-image"
+              />
+            </div>
+
+            <!-- Text Content -->
             <div class="about-content">
               <img
                 src="/rollon-logo.svg"
@@ -48,18 +47,11 @@
                 </p>
               </div>
 
-              <NuxtLink to="/works" class="view-works-button">
-                졸업작품 보러가기
-              </NuxtLink>
-            </div>
-
-            <!-- Right Column - Poster -->
-            <div class="about-poster">
-              <img
-                src="/poster.png"
-                alt="졸업전시 포스터"
-                class="poster-image"
-              />
+              <div class="view-works-button-wrapper">
+                <NuxtLink to="/works" class="view-works-button">
+                  졸업작품 보러가기
+                </NuxtLink>
+              </div>
             </div>
           </div>
         </div>
@@ -86,10 +78,13 @@
 
             <!-- Right Column - Map -->
             <div class="information-map">
-              <img
-                src="/map.png"
-                alt="전시 위치 지도"
-                class="map-image"
+              <iframe
+                :src="googleMapEmbedUrl"
+                title="서울디자인고등학교 위치"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+                class="map-iframe"
               />
             </div>
           </div>
@@ -102,7 +97,11 @@
 </template>
 
 <script setup lang="ts">
-// Main page component
+// Google Maps Embed URL
+// Get this URL from Google Maps: Search location → Share → Embed a map
+// Copy the 'src' value from the iframe embed code
+const googleMapEmbedUrl = 'https://www.google.com/maps/embed?pb=!1m5!3m3!1m2!1s0x357c98a39534135d%3A0xc7f6452f223ecde8!2z7ISc7Jq47Yq567OE7IucIOuniO2PrOq1rCDrsLHrspTroZwgMTM5!5e0!3m2!1sko!2skr!4v1787057334822!5m2!1sko!2skr'
+
 useHead({
   title: 'ROLL ON! - 서울디자인고등학교 크리에이티브 디자인과 2기 졸업전시'
 })
@@ -128,26 +127,7 @@ useHead({
   background-color: var(--color-bg);
   padding-left: var(--page-padding);
   padding-right: var(--page-padding);
-}
-
-.hero-dice-inner {
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.dice-image-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.dice-image {
-  max-height: calc(var(--hero-height) - 100px);
-  width: auto;
-  object-fit: contain;
-  transform: translateY(-50px);
+  overflow: hidden;
 }
 
 /* ============================================
@@ -169,6 +149,7 @@ useHead({
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 553px;
+  grid-template-areas: "text poster";
   gap: 80px;
   width: 100%;
   align-items: center;
@@ -177,6 +158,7 @@ useHead({
 .about-content {
   display: flex;
   flex-direction: column;
+  grid-area: text;
 }
 
 .main-logo {
@@ -239,6 +221,7 @@ useHead({
 .about-poster {
   display: flex;
   justify-content: flex-end;
+  grid-area: poster;
 }
 
 .poster-image {
@@ -307,12 +290,15 @@ useHead({
 .information-map {
   display: flex;
   justify-content: flex-end;
+  overflow: hidden;
 }
 
-.map-image {
+.map-iframe {
+  display: block;
+  width: 520px;
+  height: 340px;
   max-width: 100%;
-  height: auto;
-  object-fit: contain;
+  border: 0;
 }
 
 /* ============================================
@@ -331,15 +317,66 @@ useHead({
   }
 }
 
+@media (max-width: 900px) {
+  .about-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* Reset grid areas for mobile flex order */
+  .about-content,
+  .about-poster {
+    grid-area: auto;
+  }
+
+  /* Poster - reorder to appear first on mobile */
+  .about-poster {
+    order: 1;
+  }
+
+  /* Text content - reorder to appear second on mobile */
+  .about-content {
+    order: 2;
+    margin-top: 32px;
+  }
+
+  .main-logo {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 240px;
+    max-width: 65vw;
+    height: auto;
+  }
+
+  .about-content {
+    align-items: stretch;
+  }
+
+  .description-wrapper {
+    text-align: left;
+  }
+
+  .view-works-button-wrapper {
+    display: flex;
+    justify-content: center;
+  }
+
+  .poster-image {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
 @media (max-width: 768px) {
   .hero-dice {
     height: 100svh;
     min-height: 500px;
-  }
-
-  .dice-image {
-    max-height: 60vh;
-    transform: translateY(-20px);
   }
 
   .about-section {
@@ -352,30 +389,13 @@ useHead({
     align-items: flex-start;
   }
 
-  .about-grid {
-    grid-template-columns: 1fr;
-    gap: 48px;
-  }
-
-  .about-poster {
-    order: -1;
-    justify-content: center;
-  }
-
-  .poster-image {
-    width: 100%;
-    max-width: 400px;
-    height: auto;
-    aspect-ratio: 553 / 782;
-  }
-
   .main-logo {
     width: 280px;
   }
 
   .exhibition-title {
     font-size: 28px;
-    margin-top: 32px;
+    margin-top: 36px;
     margin-bottom: 32px;
   }
 
@@ -402,7 +422,6 @@ useHead({
 
   .information-map {
     justify-content: center;
-    order: -1;
   }
 
   .information-title {

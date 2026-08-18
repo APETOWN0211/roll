@@ -3,12 +3,14 @@
     <div class="footer-inner">
       <div class="footer-top">
         <div class="exhibition-info">
-          <span class="exhibition-title">
-            서울디자인고등학교 크리에이티브 디자인과 <strong>2기 졸업전시</strong>
-          </span>
-          <span class="exhibition-title-en">
-            Seoul Design Highschool Creative Design <strong>2nd Graduation Exhibition</strong>
-          </span>
+          <p class="exhibition-title">
+            서울디자인고등학교 크리에이티브 디자인과<br />
+            <strong>2기 졸업전시</strong>
+          </p>
+          <p class="exhibition-title-en">
+            Seoul Design Highschool Creative Design<br />
+            <strong>2nd Graduation Exhibition</strong>
+          </p>
         </div>
       </div>
 
@@ -53,8 +55,8 @@
 
 .exhibition-info {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  gap: 20px;
 }
 
 .exhibition-title {
@@ -103,18 +105,26 @@
 /* ============================================
    Responsive Styles
    ============================================ */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .footer {
     height: auto;
-    min-height: 230px;
+    padding-top: 32px;
+    padding-bottom: 24px;
+  }
+
+  .footer-inner {
+    height: auto;
+    gap: 40px;
   }
 
   .footer-top {
-    padding-top: 32px;
+    padding-top: 0;
   }
 
   .exhibition-info {
-    gap: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
   }
 
   .exhibition-title,
@@ -124,19 +134,16 @@
   }
 
   .footer-bottom {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    gap: 24px;
-    padding-bottom: 32px;
+    display: block;
+    padding-bottom: 0;
   }
 
   .copyright {
     font-size: 12px;
   }
 
-  .symbol-image {
-    width: 36px;
-    height: 36px;
+  .symbol-wrapper {
+    display: none;
   }
 }
 </style>
