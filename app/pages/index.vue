@@ -3,7 +3,7 @@
     <AppHeader />
 
     <main class="main">
-      <h1>준비중</h1>
+      <h1>준비중1</h1>
       <!-- Hero Section -->
       <section class="hero-dice" aria-label="메인 비주얼" />
       <!-- About Section -->
