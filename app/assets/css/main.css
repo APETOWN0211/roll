@@ -1,0 +1,174 @@
+/* ROLL ON! Exhibition - Global Styles */
+
+/* ============================================
+   CSS Design Tokens
+   ============================================ */
+:root {
+  --color-header: #F0E7D8;
+  --color-bg: #FEF9F0;
+  --color-footer: #C5BEB8;
+  --color-black: #000000;
+  --color-white: #FFFFFF;
+
+  --page-padding: 64px;
+  --header-height: 96px;
+  --hero-height: 1080px;
+}
+
+/* ============================================
+   Reset & Base Styles
+   ============================================ */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family:
+    Pretendard,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-black);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  word-break: keep-all;
+  overflow-x: hidden;
+}
+
+/* Remove default list styles */
+ul,
+ol {
+  list-style: none;
+}
+
+/* Remove default link styles */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Remove default button styles */
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+/* Remove default image styles */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ============================================
+   Typography
+   ============================================ */
+.font-regular {
+  font-weight: 400;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.text-20 {
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.text-24 {
+  font-size: 24px;
+  line-height: 1.55;
+}
+
+.text-28 {
+  font-size: 28px;
+  line-height: 1.5;
+}
+
+.text-40 {
+  font-size: 40px;
+  line-height: 1.3;
+}
+
+/* ============================================
+   Layout Utilities
+   ============================================ */
+.container {
+  width: 100%;
+  padding-left: var(--page-padding);
+  padding-right: var(--page-padding);
+}
+
+/* ============================================
+   Scrollbar Styling
+   ============================================ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-footer);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a39c;
+}
+
+/* ============================================
+   Selection Styling
+   ============================================ */
+::selection {
+  background-color: var(--color-header);
+  color: var(--color-black);
+}
+
+/* ============================================
+   Focus Styling
+   ============================================ */
+:focus-visible {
+  outline: 2px solid var(--color-black);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   Responsive Variables Override
+   ============================================ */
+@media (max-width: 768px) {
+  :root {
+    --page-padding: 20px;
+    --header-height: 72px;
+  }
+}

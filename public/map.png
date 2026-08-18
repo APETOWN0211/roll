@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="400" viewBox="0 0 500 400">
+  <rect width="500" height="400" fill="#FEF9F0"/>
+  <text x="250" y="180" font-family="sans-serif" font-size="20" fill="#333" text-anchor="middle" dominant-baseline="middle">Map Image</text>
+  <text x="250" y="220" font-family="sans-serif" font-size="14" fill="#666" text-anchor="middle">¸¹ÄÜ Èìl 1”\ 139</text>
+  <text x="250" y="250" font-family="sans-serif" font-size="12" fill="#999" text-anchor="middle">(Replace with actual image)</text>
+</svg>
